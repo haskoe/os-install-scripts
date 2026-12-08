@@ -243,17 +243,22 @@ R_LIBS_USER = "/home/heas/.rhome/lib"
 R_HISTFILE = "/home/heas/.rhome/.Rhistory"
 EOF
 
+PAKKER="ggplot2,dplyr,tidyr,rmarkdown,patchwork,tinytable,modelsummary,showtext"
+Rscript -e "p <- strsplit('$PAKKER', ',')[[1]]; install.packages(p, repos='https://cloud.r-project.org')"
+
+
 # start R and do run command: install.packages(c("pkgname"))
 # and then from shell:
-set +H
-declare -a R_PKGS=(
   "dplyr"
   "tidyr"
   "ggplot2"
   "lattice"
+  "shiny"
+
+set +H
+declare -a R_PKGS=(
   "knitr"
   "rmarkdown"
-  "shiny"
 )
 for R_PKG in "${R_PKGS[@]}"
 do
